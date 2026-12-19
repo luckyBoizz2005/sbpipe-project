@@ -1,0 +1,2 @@
+  SYNC    include/config/auto.conf
+  CALL    scripts/checksyscalls.sh
