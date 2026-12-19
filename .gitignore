@@ -8,3 +8,10 @@ modules.order
 .tmp_versions/
 *.img
 .vscode/
+
+# Test binaries and temporary files
+/tests/bin/
+*.tmp
+*.swp
+*.qcow2
+*.tar.xz

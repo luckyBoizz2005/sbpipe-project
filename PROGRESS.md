@@ -26,8 +26,8 @@
 ## Phase 2 – Project Setup
 - [x] Kiểm tra Git repository hiện tại (`main`, remote `origin` -> `https://github.com/luckyBoizz2005/sbpipe-project.git`, commit `4b10732 Initial commit: simplebuf baseline`).
 - [x] Đọc và phân tích mã nguồn baseline `driver/simplebuf.c`.
-- [ ] Hoàn thiện `.gitignore` (bổ sung `*.symvers`, `*.order`, `*.mod.o`, `.*.cmd`, binary test, v.v. nếu cần) và kiểm tra kết nối push/pull GitHub.
-- [ ] Commit `PROGRESS.md` và hoàn thiện cấu trúc thư mục dự án (`report/`, `README.md`).
+- [x] Hoàn thiện `.gitignore` (bổ sung `*.symvers`, `*.order`, `*.mod.o`, `.*.cmd`, binary test, v.v. nếu cần) và kiểm tra kết nối push/pull GitHub.
+- [x] Commit `PROGRESS.md` và hoàn thiện cấu trúc thư mục dự án (`report/`, `README.md`).
 
 ## Phase 3 – Basic Character Driver
 - [ ] Phát triển `simplebuf.c` thành `driver/sbpipe.c` với `driver/Makefile` (cross-compile cho ARM64, không warning).
