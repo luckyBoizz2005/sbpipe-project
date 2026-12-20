@@ -1,0 +1,67 @@
+diff --git a/driver/sbpipe.c b/driver/sbpipe.c
+index 9277900..992289e 100644
+--- a/driver/sbpipe.c
++++ b/driver/sbpipe.c
+@@ -9,6 +9,7 @@
+ #include <linux/mutex.h>
+ #include <linux/wait.h>
+ #include <linux/poll.h>
++#include <linux/delay.h>
+ #include <linux/compiler.h>
+ #define DEVICE_NAME "sbpipe"
+ #define DEVICE_COUNT 2
+@@ -250,6 +251,54 @@ static ssize_t sbpipe_write(struct file *filp,
+         goto out_free;
+     }
+ 
++    /*
++     * FAULT INJECTION:
++     * Split a 64-byte atomic write into two 32-byte writes.
++     * Release the mutex between the two halves.
++     */
++    if (count == 64 && n == 64) {
++        size_t offset;
++
++        for (offset = 0; offset < 64; offset += 32) {
++
++            while (dev->capacity - dev->count < 32) {
++                mutex_unlock(&dev->lock);
++
++                wait_event(dev->write_queue,
++                    dev->capacity - READ_ONCE(dev->count) >= 32);
++
++                mutex_lock(&dev->lock);
++            }
++
++            first = min((size_t)32,
++                        dev->capacity - dev->head);
++            second = 32 - first;
++
++            memcpy(dev->buffer + dev->head,
++                   tmp + offset, first);
++
++            if (second > 0)
++                memcpy(dev->buffer,
++                       tmp + offset + first, second);
++
++            dev->head = (dev->head + 32) % dev->capacity;
++            WRITE_ONCE(dev->count, dev->count + 32);
++
++            if (offset == 0) {
++                mutex_unlock(&dev->lock);
++                wake_up_interruptible(&dev->read_queue);
++
++                /* Increase the chance of interleaving. */
++                msleep(10);
++
++                mutex_lock(&dev->lock);
++            }
++        }
++
++        ret = 64;
++        goto out_free;
++    }
++
+     first = min(n, dev->capacity - dev->head);
+     second = n - first;
+ 

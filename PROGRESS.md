@@ -90,12 +90,35 @@
 - [ ] Tạo tests/Makefile.
 - [ ] Tạo scripts/run_all_tests.sh.
 - [ ] Chạy final regression test.
-
+## Phase 8 – Testing
+- [x] Thiết kế và triển khai TC01–TC54.
+- [x] Stress test 4 writers + 4 readers trong ít nhất 60 giây.
+- [x] Kiểm tra missing, duplicates, corrupted, unexpected.
+- [x] EFAULT kết hợp wrap-around.
+- [x] Poll read/write/HUP wakeup.
+- [x] Zero-length read/write.
+- [x] Tạo tests/Makefile.
+- [x] Tạo scripts/run_all_tests.sh.
+- [x] Final regression: 22/22 nhóm PASS.
+- [x] Exit code: 0.
+- [x] Không phát hiện lỗi kernel theo bộ lọc dmesg.
+- [ ] Lưu log final regression mới.
+- [ ] Hoàn thiện bảng đối chiếu yêu cầu với test case.
+- [ ] Kiểm thử trực tiếp các nhánh error cleanup khi init thất bại.
 ## Phase 9 – Fault Injection
-- [ ] Tạo phiên bản driver cố ý mắc lỗi đồng thời (chỉ thử nghiệm trên QEMU ARM64).
-- [ ] Chạy bộ test để chứng minh ít nhất một test case phát hiện được lỗi và lưu bằng chứng log thực tế.
-- [ ] Khôi phục phiên bản driver đúng và chạy lại toàn bộ bộ test xác nhận PASS 100%.
-
+- [x] Xác định baseline commit 5ff4204.
+- [x] Tạo Git worktree experiment/fault-injection.
+- [x] Cố ý vi phạm atomic write 64 byte.
+- [x] Chia write thành hai phần 32 byte.
+- [x] Nhả mutex giữa hai phần ghi.
+- [x] Build module lỗi thành công.
+- [x] Kiểm thử module lỗi trên QEMU ARM64.
+- [x] Phát hiện lỗi: FAIL: interleaved record.
+- [x] Fault test exit code: 1.
+- [x] Khôi phục và kiểm thử driver đúng.
+- [x] Final regression: 22/22 PASS.
+- [x] Final regression exit code: 0.
+- [ ] Xác minh checksum và lưu đầy đủ patch, log FAIL, log PASS.
 ## Phase 10 – Documentation
 - [ ] Hoàn thiện `README.md` hướng dẫn chi tiết cách build, load và chạy test.
 - [ ] Lưu toàn bộ log chạy test cuối cùng và `dmesg` nguyên bản vào `logs/`.

@@ -1,0 +1,5 @@
+===== FAULT INJECTION TEST =====
+9c9831478ce2ea443ce59827f56e2ec36c76591a7b50f657f99808d97da902f7  /home/student/sbpipe-fault.ko
+FAIL: interleaved record
+Test exit code: 1
+Test reported failure; inspect the reason
