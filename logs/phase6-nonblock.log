@@ -1,0 +1,16 @@
+PASS: open reader
+PASS: TC19: EOF without writers
+PASS: open writer
+PASS: TC20: empty nonblocking read
+PASS: fill buffer
+PASS: TC21: full nonblocking write
+PASS: free 32 bytes
+PASS: TC22: insufficient atomic write space
+PASS: buffer length unchanged
+PASS: buffer content unchanged
+PASS: prepare partial write
+PASS: TC23: partial nonblocking write
+PASS: drain buffer
+PASS: close writer
+PASS: TC24: EOF after last writer closes
+===== ALL NONBLOCK TESTS PASS =====

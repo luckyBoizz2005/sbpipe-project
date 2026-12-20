@@ -1,0 +1,101 @@
+Iteration 1/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 2/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 3/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 4/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 5/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 6/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 7/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 8/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 9/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 10/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 11/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 12/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 13/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 14/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 15/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 16/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 17/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 18/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 19/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+Iteration 20/20
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+===== ALL TESTS PASS =====

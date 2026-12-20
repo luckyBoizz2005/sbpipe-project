@@ -56,12 +56,17 @@
 - [x] Không phát hiện Oops, BUG, WARNING trong kiểm thử.
 - [x] Lưu log kiểm thử Phase 5.
 ## Phase 6 – Blocking I/O
-- [ ] Thêm wait queue riêng cho reader và writer (`read_queue`, `write_queue`).
-- [ ] Hiện thực blocking `read()` (ngủ khi rỗng & còn writer) và EOF (trả `0` khi rỗng & không còn writer).
-- [ ] Hiện thực blocking `write()` (ngủ khi đầy) và đánh thức đối xứng giữa reader/writer/release.
-- [ ] Quản lý biến đếm số writer (`writers`) trong `open()` và `release()`.
-- [ ] Hỗ trợ `O_NONBLOCK` (trả `-EAGAIN`) và xử lý signal (`-ERESTARTSYS`).
-
+- [x] Wait queue riêng cho reader và writer.
+- [x] Quản lý writer counter trong open/release.
+- [x] Blocking read và EOF.
+- [x] Blocking write và blocking atomic write.
+- [x] O_NONBLOCK và EAGAIN.
+- [x] Signal handling với ERESTARTSYS.
+- [x] Đánh thức reader khi writer cuối cùng đóng file.
+- [x] TC15–TC27: PASS.
+- [x] TC28: EOF wakeup 20/20 PASS.
+- [x] Lưu log kiểm thử Phase 6.
+- [ ] Kiểm chứng lost wakeup và deadlock bằng stress test Phase 8.
 ## Phase 7 – Advanced Features
 - [ ] Hiện thực `poll()` (`poll_wait()`, báo `EPOLLIN | EPOLLRDNORM`, `EPOLLOUT | EPOLLWRNORM`, `EPOLLHUP`).
 - [ ] Xử lý con trỏ user không hợp lệ (`-EFAULT`) bằng temporary kernel buffer sao cho ring buffer không bị thay đổi.

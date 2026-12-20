@@ -1,0 +1,11 @@
+PASS: install signal handler
+PASS: open reader
+PASS: open writer
+PASS: TC25: blocking read interrupted
+PASS: fill buffer
+PASS: TC26: blocking write interrupted
+PASS: TC27: buffer length unchanged
+PASS: TC27: buffer content unchanged
+PASS: write after signal
+PASS: read after signal
+===== ALL SIGNAL TESTS PASS =====

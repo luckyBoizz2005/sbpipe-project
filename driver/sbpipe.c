@@ -7,6 +7,7 @@
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 #include <linux/mutex.h>
+#include <linux/wait.h>
 #define DEVICE_NAME "sbpipe"
 #define DEVICE_COUNT 2
 #define ATOMIC_WRITE_SIZE 64
@@ -23,27 +24,73 @@ struct sbpipe_dev {
     size_t tail;
     size_t count;
     size_t capacity;
+
     struct mutex lock;
+
+    wait_queue_head_t read_queue;
+    wait_queue_head_t write_queue;
+
+    unsigned int writers;
 };
 
 static dev_t dev_number;
 static struct class *sbpipe_class;
 static struct sbpipe_dev devices[DEVICE_COUNT];
 
+
 static int sbpipe_open(struct inode *inode, struct file *filp)
 {
     struct sbpipe_dev *dev;
+    int ret;
 
-    dev = container_of(inode->i_cdev, struct sbpipe_dev, cdev);
+    dev = container_of(inode->i_cdev,
+                       struct sbpipe_dev, cdev);
+
     filp->private_data = dev;
 
-    return stream_open(inode, filp);
+    ret = stream_open(inode, filp);
+    if (ret)
+        return ret;
+
+    /* Count open files with write permission. */
+    if (filp->f_mode & FMODE_WRITE) {
+        if (mutex_lock_interruptible(&dev->lock))
+            return -ERESTARTSYS;
+
+        dev->writers++;
+
+        mutex_unlock(&dev->lock);
+    }
+
+    return 0;
 }
+
+
 
 static int sbpipe_release(struct inode *inode, struct file *filp)
 {
+    struct sbpipe_dev *dev = filp->private_data;
+    bool last_writer = false;
+
+    if (filp->f_mode & FMODE_WRITE) {
+        mutex_lock(&dev->lock);
+
+        dev->writers--;
+
+        if (dev->writers == 0)
+            last_writer = true;
+
+        mutex_unlock(&dev->lock);
+
+        /* Readers must recheck the EOF condition. */
+        if (last_writer)
+            wake_up_interruptible(&dev->read_queue);
+    }
+
     return 0;
 }
+
+
 
 
 static ssize_t sbpipe_read(struct file *filp,
@@ -60,14 +107,39 @@ static ssize_t sbpipe_read(struct file *filp,
     if (count == 0)
         return 0;
 
-    /* Acquire the device mutex. */
     if (mutex_lock_interruptible(&dev->lock))
         return -ERESTARTSYS;
 
-    /* Temporary empty-buffer behavior. */
-    if (dev->count == 0) {
-        ret = 0;
-        goto out_unlock;
+    /* Wait until data is available or all writers close. */
+    while (dev->count == 0) {
+
+        /* Empty buffer and no writers: EOF. */
+        if (dev->writers == 0) {
+            ret = 0;
+            goto out_unlock;
+        }
+
+        /* Non-blocking read must not wait for data. */
+        if (filp->f_flags & O_NONBLOCK) {
+            ret = -EAGAIN;
+            goto out_unlock;
+        }
+
+        /* Release the mutex before sleeping. */
+        mutex_unlock(&dev->lock);
+
+        ret = wait_event_interruptible(
+            dev->read_queue,
+            READ_ONCE(dev->count) > 0 ||
+            READ_ONCE(dev->writers) == 0
+        );
+
+        if (ret)
+            return -ERESTARTSYS;
+
+        /* Reacquire the mutex and recheck the condition. */
+        if (mutex_lock_interruptible(&dev->lock))
+            return -ERESTARTSYS;
     }
 
     n = min(count, dev->count);
@@ -91,16 +163,23 @@ static ssize_t sbpipe_read(struct file *filp,
         }
     }
 
-    /* Consume data after a successful copy. */
+    /* Consume data only after a successful copy. */
     dev->tail = (dev->tail + n) % dev->capacity;
     dev->count -= n;
 
-    ret = n;
+    mutex_unlock(&dev->lock);
+
+    /* Notify writers that free space is available. */
+    wake_up_interruptible(&dev->write_queue);
+
+    return n;
 
 out_unlock:
     mutex_unlock(&dev->lock);
     return ret;
 }
+
+
 
 
 
@@ -111,6 +190,7 @@ static ssize_t sbpipe_write(struct file *filp,
 {
     struct sbpipe_dev *dev = filp->private_data;
     char *tmp;
+    size_t required;
     size_t space;
     size_t n;
     size_t first;
@@ -120,25 +200,43 @@ static ssize_t sbpipe_write(struct file *filp,
     if (count == 0)
         return 0;
 
+    /*
+     * Small writes require enough space for the entire request.
+     * Large writes require at least one free byte.
+     */
+    required = count <= ATOMIC_WRITE_SIZE ? count : 1;
+
     if (mutex_lock_interruptible(&dev->lock))
         return -ERESTARTSYS;
 
+    /* Wait until enough free space is available. */
+    while (dev->capacity - dev->count < required) {
+
+        if (filp->f_flags & O_NONBLOCK) {
+            ret = -EAGAIN;
+            goto out_unlock;
+        }
+
+        /* Readers need this mutex to free buffer space. */
+        mutex_unlock(&dev->lock);
+
+        ret = wait_event_interruptible(
+            dev->write_queue,
+            dev->capacity - READ_ONCE(dev->count) >= required
+        );
+
+        if (ret)
+            return -ERESTARTSYS;
+
+        /* Reacquire the mutex and recheck free space. */
+        if (mutex_lock_interruptible(&dev->lock))
+            return -ERESTARTSYS;
+    }
+
     space = dev->capacity - dev->count;
-
-    if (space == 0) {
-        ret = -EAGAIN;
-        goto out_unlock;
-    }
-
-    /* Small writes must be completed atomically. */
-    if (count <= ATOMIC_WRITE_SIZE && space < count) {
-        ret = -EAGAIN;
-        goto out_unlock;
-    }
-
-    /* Large writes may be partial. */
     n = min(count, space);
 
+    /* Stage user data before modifying the ring buffer. */
     tmp = kmalloc(n, GFP_KERNEL);
     if (!tmp) {
         ret = -ENOMEM;
@@ -158,6 +256,7 @@ static ssize_t sbpipe_write(struct file *filp,
     if (second > 0)
         memcpy(dev->buffer, tmp + first, second);
 
+    /* Commit the write while holding the mutex. */
     dev->head = (dev->head + n) % dev->capacity;
     dev->count += n;
 
@@ -169,8 +268,12 @@ out_free:
 out_unlock:
     mutex_unlock(&dev->lock);
 
+    if (ret > 0)
+        wake_up_interruptible(&dev->read_queue);
+
     return ret;
 }
+
 
 
 static const struct file_operations sbpipe_fops = {
@@ -180,6 +283,7 @@ static const struct file_operations sbpipe_fops = {
     .read    = sbpipe_read,
     .write   = sbpipe_write,
 };
+
 
 static int sbpipe_buffer_init(struct sbpipe_dev *dev)
 {
@@ -194,8 +298,16 @@ static int sbpipe_buffer_init(struct sbpipe_dev *dev)
 
     mutex_init(&dev->lock);
 
+    /* Initialize independent wait queues. */
+    init_waitqueue_head(&dev->read_queue);
+    init_waitqueue_head(&dev->write_queue);
+
+    /* Initially, no writer has opened the device. */
+    dev->writers = 0;
+
     return 0;
 }
+
 
 static void sbpipe_buffer_destroy(struct sbpipe_dev *dev)
 {
