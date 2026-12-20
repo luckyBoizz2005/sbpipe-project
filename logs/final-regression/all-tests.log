@@ -1,0 +1,248 @@
+===== ENVIRONMENT =====
+Linux sbpipe-arm64 6.12.122 #1 SMP PREEMPT Thu Dec 17 19:12:03 +07 2026 aarch64 GNU/Linux
+4
+               total        used        free      shared  buff/cache   available
+Mem:           951Mi       143Mi       729Mi       448Ki       147Mi       807Mi
+Swap:             0B          0B          0B
+===== MODULE CHECKSUM =====
+166136459650addb10639252d4e0fc5e0b6be52b145adc518e7a74af36382100  /home/student/sbpipe.ko
+===== START TEST SUITE =====
+
+===== TEST: default_capacity =====
+PASS: default_capacity
+
+===== TEST: module_lifecycle =====
+rmmod: ERROR: Module sbpipe is in use
+PASS: module_lifecycle
+===== TEST: invalid_capacity =====
+insmod: ERROR: could not insert module /home/student/sbpipe.ko: Invalid parameters
+PASS: invalid_capacity
+===== TEST: repeated_load_unload =====
+PASS: repeated_load_unload
+
+===== TEST: custom_capacity =====
+PASS: custom_capacity
+
+===== TEST: fifo =====
+PASS: fifo
+
+===== TEST: independent_devices =====
+PASS: independent_devices
+
+===== TEST: nonblock =====
+PASS: open reader
+PASS: TC19: EOF without writers
+PASS: open writer
+PASS: TC20: empty nonblocking read
+PASS: fill buffer
+PASS: TC21: full nonblocking write
+PASS: free 32 bytes
+PASS: TC22: insufficient atomic write space
+PASS: buffer length unchanged
+PASS: buffer content unchanged
+PASS: prepare partial write
+PASS: TC23: partial nonblocking write
+PASS: drain buffer
+PASS: close writer
+PASS: TC24: EOF after last writer closes
+===== ALL NONBLOCK TESTS PASS =====
+PASS: nonblock
+
+===== TEST: signal =====
+PASS: install signal handler
+PASS: open reader
+PASS: open writer
+PASS: TC25: blocking read interrupted
+PASS: fill buffer
+PASS: TC26: blocking write interrupted
+PASS: TC27: buffer length unchanged
+PASS: TC27: buffer content unchanged
+PASS: write after signal
+PASS: read after signal
+===== ALL SIGNAL TESTS PASS =====
+PASS: signal
+
+===== TEST: eof =====
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+PASS: eof
+
+===== TEST: poll =====
+PASS: open devices
+PASS: TC29: empty buffer not readable
+PASS: TC29: empty buffer writable
+PASS: write 64 bytes
+PASS: TC30: data available
+PASS: TC30: free space available
+PASS: fill buffer
+PASS: TC31: full buffer not writable
+PASS: TC31: full buffer readable
+PASS: free 64 bytes
+PASS: TC32: writable after read
+PASS: drain buffer
+PASS: TC33: poll timeout
+PASS: create delayed writer
+PASS: TC34: poll read wakeup
+PASS: delayed write
+PASS: join writer
+PASS: verify received data
+PASS: close writer
+PASS: TC35: POLLHUP without writers
+PASS: EOF after POLLHUP
+PASS: TC48: reopen writer
+PASS: TC48: fill buffer
+PASS: TC48: initially not writable
+PASS: TC48: create delayed reader
+PASS: TC48: poll write wakeup
+PASS: delayed reader freed 64 bytes
+PASS: TC48: join reader
+PASS: TC48: drain remaining data
+PASS: TC49: initially no events
+PASS: TC49: create delayed close
+PASS: TC49: poll HUP wakeup
+PASS: delayed writer close
+PASS: TC49: join thread
+PASS: TC49: EOF after wakeup
+PASS: TC50: reopen writer
+PASS: TC50: prepare data
+PASS: TC50: close writer with pending data
+PASS: TC50: POLLIN and POLLHUP together
+PASS: TC50: drain pending data
+PASS: TC50: EOF after draining
+===== ALL POLL TESTS PASS =====
+PASS: poll
+
+===== TEST: efault =====
+PASS: get page size
+PASS: allocate memory
+PASS: protect second page
+PASS: open device
+PASS: prepare original data
+PASS: TC36: invalid write pointer
+PASS: TC37: partial copy_from_user fault
+PASS: write fault preserved buffer length
+PASS: write fault preserved buffer content
+PASS: prepare read data
+PASS: TC38: invalid read pointer
+PASS: TC39: partial copy_to_user fault
+PASS: read fault preserved buffer length
+PASS: read fault preserved buffer content
+PASS: TC40: write after EFAULT
+PASS: TC40: read after EFAULT
+PASS: buffer is empty
+PASS: TC46: advance head
+PASS: TC46: advance tail
+PASS: TC46: write across ring boundary
+PASS: TC46: wrap-around read EFAULT
+PASS: TC46: preserved data length
+PASS: TC46: preserved data content
+PASS: TC46: buffer empty
+PASS: TC47: advance buffer
+PASS: TC47: drain padding
+PASS: TC47: align head
+PASS: TC47: align tail
+PASS: TC47: wrap-around write EFAULT
+PASS: TC47: failed write preserved empty buffer
+PASS: TC47: valid write after fault
+PASS: TC47: valid read after fault
+===== ALL EFAULT TESTS PASS =====
+PASS: efault
+
+===== TEST: stream =====
+
+Testing /dev/sbpipe0
+PASS: open device
+PASS: prepare stream data
+PASS: TC41: SEEK_SET returns ESPIPE
+PASS: TC42: SEEK_CUR returns ESPIPE
+PASS: TC43: SEEK_END returns ESPIPE
+PASS: TC44: first FIFO read
+PASS: TC44: second FIFO read
+PASS: TC44: consumed data cannot be read again
+PASS: close device
+
+Testing /dev/sbpipe1
+PASS: open device
+PASS: prepare stream data
+PASS: TC41: SEEK_SET returns ESPIPE
+PASS: TC42: SEEK_CUR returns ESPIPE
+PASS: TC43: SEEK_END returns ESPIPE
+PASS: TC44: first FIFO read
+PASS: TC44: second FIFO read
+PASS: TC44: consumed data cannot be read again
+PASS: close device
+
+===== ALL STREAM TESTS PASS =====
+PASS: stream
+
+===== TEST: zero =====
+PASS: open devices
+PASS: TC51: zero-length read on empty buffer
+PASS: TC52: zero-length write on empty buffer
+PASS: fill buffer
+PASS: TC53: zero-length write on full buffer
+PASS: TC54: zero-length read on full buffer
+PASS: TC54: buffer length unchanged
+PASS: TC54: buffer content unchanged
+PASS: close writer
+PASS: buffer empty and EOF
+PASS: close reader
+===== ALL ZERO-LENGTH TESTS PASS =====
+PASS: zero
+
+===== TEST: atomic =====
+Writer A: 16/16 records
+Writer B: 16/16 records
+Writer C: 16/16 records
+Writer D: 16/16 records
+Total bytes: 4096/4096
+PASS: concurrent atomic writes
+PASS: atomic
+
+===== TEST: readers =====
+Reader 0: 248 records
+Reader 1: 265 records
+Reader 2: 256 records
+Reader 3: 255 records
+Total records: 1024/1024
+PASS: concurrent readers
+PASS: readers
+
+===== TEST: stress_60_seconds =====
+===== STRESS TEST START =====
+Writers: 4
+Readers: 4
+Duration: 60 seconds
+Running: 10/60 seconds
+Running: 20/60 seconds
+Running: 30/60 seconds
+Running: 40/60 seconds
+Running: 50/60 seconds
+Running: 60/60 seconds
+Writer 0: 129322 records
+Writer 1: 128028 records
+Writer 2: 127254 records
+Writer 3: 128297 records
+
+===== STRESS TEST RESULTS =====
+Elapsed: 60.002 seconds
+Written records: 512901
+Read records: 512901
+Written bytes: 32825664
+Missing: 0
+Duplicates: 0
+Corrupted: 0
+Unexpected: 0
+===== TC45: STRESS TEST PASS =====
+PASS: stress_60_seconds
+
+===== KERNEL LOG CHECK =====
+PASS: kernel log
+
+===== TEST SUMMARY =====
+Passed: 18
+Failed: 0
+Total:  18
+===== ALL TESTS PASS =====

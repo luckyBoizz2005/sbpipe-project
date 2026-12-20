@@ -47,7 +47,30 @@ static void *delayed_writer(void *arg)
 
     return NULL;
 }
+static void *delayed_reader(void *arg)
+{
+    int fd = *(int *)arg;
+    char buf[64];
 
+    sleep(1);
+
+    CHECK(read(fd, buf, sizeof(buf)) == sizeof(buf),
+          "delayed reader freed 64 bytes");
+
+    return NULL;
+}
+
+static void *delayed_close(void *arg)
+{
+    int fd = *(int *)arg;
+
+    sleep(1);
+
+    CHECK(close(fd) == 0,
+          "delayed writer close");
+
+    return NULL;
+}
 int main(void)
 {
     int rd, wr;
@@ -135,7 +158,78 @@ int main(void)
 
     CHECK(read(rd, result, 1) == 0,
           "EOF after POLLHUP");
+    /* TC48: Poll write wakeup. */
+wr = open(DEVICE, O_WRONLY | O_NONBLOCK);
+CHECK(wr >= 0, "TC48: reopen writer");
 
+CHECK(write(wr, data, CAPACITY) == CAPACITY,
+      "TC48: fill buffer");
+
+CHECK(!(get_events(wr, POLLOUT) & POLLOUT),
+      "TC48: initially not writable");
+
+pfd.fd = wr;
+pfd.events = POLLOUT;
+pfd.revents = 0;
+
+CHECK(pthread_create(&thread, NULL,
+                     delayed_reader, &rd) == 0,
+      "TC48: create delayed reader");
+
+CHECK(poll(&pfd, 1, 5000) == 1 &&
+      (pfd.revents & POLLOUT),
+      "TC48: poll write wakeup");
+
+CHECK(pthread_join(thread, NULL) == 0,
+      "TC48: join reader");
+
+CHECK(read(rd, result, CAPACITY) == 64,
+      "TC48: drain remaining data");
+
+/* TC49: Poll HUP wakeup. */
+pfd.fd = rd;
+pfd.events = POLLIN;
+pfd.revents = 0;
+
+CHECK(poll(&pfd, 1, 0) == 0,
+      "TC49: initially no events");
+
+CHECK(pthread_create(&thread, NULL,
+                     delayed_close, &wr) == 0,
+      "TC49: create delayed close");
+
+CHECK(poll(&pfd, 1, 5000) == 1 &&
+      (pfd.revents & POLLHUP),
+      "TC49: poll HUP wakeup");
+
+CHECK(pthread_join(thread, NULL) == 0,
+      "TC49: join thread");
+
+CHECK(read(rd, result, 1) == 0,
+      "TC49: EOF after wakeup");
+
+/* TC50: POLLIN and POLLHUP simultaneously. */
+wr = open(DEVICE, O_WRONLY | O_NONBLOCK);
+CHECK(wr >= 0, "TC50: reopen writer");
+
+CHECK(write(wr, "HELLO", 5) == 5,
+      "TC50: prepare data");
+
+CHECK(close(wr) == 0,
+      "TC50: close writer with pending data");
+
+events = get_events(rd, POLLIN);
+
+CHECK((events & (POLLIN | POLLHUP)) ==
+      (POLLIN | POLLHUP),
+      "TC50: POLLIN and POLLHUP together");
+
+CHECK(read(rd, result, 5) == 5 &&
+      memcmp(result, "HELLO", 5) == 0,
+      "TC50: drain pending data");
+
+CHECK(read(rd, result, 1) == 0,
+      "TC50: EOF after draining");
     close(rd);
 
     printf("===== ALL POLL TESTS PASS =====\n");

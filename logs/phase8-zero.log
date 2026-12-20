@@ -1,0 +1,12 @@
+PASS: open devices
+PASS: TC51: zero-length read on empty buffer
+PASS: TC52: zero-length write on empty buffer
+PASS: fill buffer
+PASS: TC53: zero-length write on full buffer
+PASS: TC54: zero-length read on full buffer
+PASS: TC54: buffer length unchanged
+PASS: TC54: buffer content unchanged
+PASS: close writer
+PASS: buffer empty and EOF
+PASS: close reader
+===== ALL ZERO-LENGTH TESTS PASS =====

@@ -119,7 +119,77 @@ int main(void)
 
     CHECK(n == -1 && errno == EAGAIN,
           "buffer is empty");
+        /* TC46: EFAULT during ring buffer wrap-around. */
+{
+    char padding[102];
+    char expected[16] = "ABCDEFGHIJKLMNO";
+    char actual[16];
 
+    memset(padding, 'P', sizeof(padding));
+
+    /* Current head and tail are both at position 26. */
+    CHECK(write(wr, padding, 94) == 94,
+          "TC46: advance head");
+
+    CHECK(read(rd, result, 94) == 94,
+          "TC46: advance tail");
+
+    /* Head and tail are now at position 120. */
+    CHECK(write(wr, expected, 16) == 16,
+          "TC46: write across ring boundary");
+
+    errno = 0;
+    n = read(rd, partial, 16);
+    saved_errno = errno;
+
+    CHECK(n == -1 && saved_errno == EFAULT,
+          "TC46: wrap-around read EFAULT");
+
+    CHECK(read(rd, actual, 16) == 16,
+          "TC46: preserved data length");
+
+    CHECK(memcmp(actual, expected, 16) == 0,
+          "TC46: preserved data content");
+
+    errno = 0;
+    n = read(rd, actual, 1);
+
+    CHECK(n == -1 && errno == EAGAIN,
+          "TC46: buffer empty");
+
+    /* Return head and tail to position 120. */
+    CHECK(write(wr, padding, 112 - 10) == 102,
+          "TC47: advance buffer");
+
+    CHECK(read(rd, result, 102) == 102,
+          "TC47: drain padding");
+
+    CHECK(write(wr, padding, 10) == 10,
+          "TC47: align head");
+
+    CHECK(read(rd, result, 10) == 10,
+          "TC47: align tail");
+
+    errno = 0;
+    n = write(wr, partial, 16);
+    saved_errno = errno;
+
+    CHECK(n == -1 && saved_errno == EFAULT,
+          "TC47: wrap-around write EFAULT");
+
+    errno = 0;
+    n = read(rd, actual, 1);
+
+    CHECK(n == -1 && errno == EAGAIN,
+          "TC47: failed write preserved empty buffer");
+
+    CHECK(write(wr, expected, 16) == 16,
+          "TC47: valid write after fault");
+
+    CHECK(read(rd, actual, 16) == 16 &&
+          memcmp(actual, expected, 16) == 0,
+          "TC47: valid read after fault");
+}
     close(wr);
     close(rd);
 

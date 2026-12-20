@@ -1,0 +1,42 @@
+PASS: open devices
+PASS: TC29: empty buffer not readable
+PASS: TC29: empty buffer writable
+PASS: write 64 bytes
+PASS: TC30: data available
+PASS: TC30: free space available
+PASS: fill buffer
+PASS: TC31: full buffer not writable
+PASS: TC31: full buffer readable
+PASS: free 64 bytes
+PASS: TC32: writable after read
+PASS: drain buffer
+PASS: TC33: poll timeout
+PASS: create delayed writer
+PASS: TC34: poll read wakeup
+PASS: delayed write
+PASS: join writer
+PASS: verify received data
+PASS: close writer
+PASS: TC35: POLLHUP without writers
+PASS: EOF after POLLHUP
+PASS: TC48: reopen writer
+PASS: TC48: fill buffer
+PASS: TC48: initially not writable
+PASS: TC48: create delayed reader
+PASS: delayed reader freed 64 bytes
+PASS: TC48: poll write wakeup
+PASS: TC48: join reader
+PASS: TC48: drain remaining data
+PASS: TC49: initially no events
+PASS: TC49: create delayed close
+PASS: TC49: poll HUP wakeup
+PASS: delayed writer close
+PASS: TC49: join thread
+PASS: TC49: EOF after wakeup
+PASS: TC50: reopen writer
+PASS: TC50: prepare data
+PASS: TC50: close writer with pending data
+PASS: TC50: POLLIN and POLLHUP together
+PASS: TC50: drain pending data
+PASS: TC50: EOF after draining
+===== ALL POLL TESTS PASS =====
