@@ -6,9 +6,10 @@
 #include <linux/device.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/mutex.h>
 #define DEVICE_NAME "sbpipe"
 #define DEVICE_COUNT 2
-
+#define ATOMIC_WRITE_SIZE 64
 static unsigned int capacity = 4096;
 
 module_param(capacity, uint, 0444);
@@ -22,6 +23,7 @@ struct sbpipe_dev {
     size_t tail;
     size_t count;
     size_t capacity;
+    struct mutex lock;
 };
 
 static dev_t dev_number;
@@ -43,6 +45,7 @@ static int sbpipe_release(struct inode *inode, struct file *filp)
     return 0;
 }
 
+
 static ssize_t sbpipe_read(struct file *filp,
                            char __user *buf,
                            size_t count,
@@ -52,39 +55,54 @@ static ssize_t sbpipe_read(struct file *filp,
     size_t n;
     size_t first;
     size_t second;
+    ssize_t ret;
 
     if (count == 0)
         return 0;
 
-    /* Empty buffer: temporary behavior for Phase 4. */
-    if (dev->count == 0)
-        return 0;
+    /* Acquire the device mutex. */
+    if (mutex_lock_interruptible(&dev->lock))
+        return -ERESTARTSYS;
 
-    /* defind the number of bytes */
+    /* Temporary empty-buffer behavior. */
+    if (dev->count == 0) {
+        ret = 0;
+        goto out_unlock;
+    }
+
     n = min(count, dev->count);
 
-    /* Split the transfer at the end of the ring. */
     first = min(n, dev->capacity - dev->tail);
     second = n - first;
 
     if (copy_to_user(buf,
                      dev->buffer + dev->tail,
-                     first))
-        return -EFAULT;
+                     first)) {
+        ret = -EFAULT;
+        goto out_unlock;
+    }
 
     if (second > 0) {
         if (copy_to_user(buf + first,
                          dev->buffer,
-                         second))
-            return -EFAULT;
+                         second)) {
+            ret = -EFAULT;
+            goto out_unlock;
+        }
     }
 
-    /* Consume data only after a successful copy. */
+    /* Consume data after a successful copy. */
     dev->tail = (dev->tail + n) % dev->capacity;
     dev->count -= n;
 
-    return n;
+    ret = n;
+
+out_unlock:
+    mutex_unlock(&dev->lock);
+    return ret;
 }
+
+
 
 static ssize_t sbpipe_write(struct file *filp,
                             const char __user *buf,
@@ -97,29 +115,41 @@ static ssize_t sbpipe_write(struct file *filp,
     size_t n;
     size_t first;
     size_t second;
+    ssize_t ret;
 
     if (count == 0)
         return 0;
 
+    if (mutex_lock_interruptible(&dev->lock))
+        return -ERESTARTSYS;
+
     space = dev->capacity - dev->count;
 
-    /* Temporary non-blocking behavior for Phase 4. */
-    if (space == 0)
-        return -EAGAIN;
-
-    n = min(count, space);
-
-    /* Copy user data into temporary kernel memory. */
-    tmp = kmalloc(n, GFP_KERNEL);
-    if (!tmp)
-        return -ENOMEM;
-
-    if (copy_from_user(tmp, buf, n)) {
-        kfree(tmp);
-        return -EFAULT;
+    if (space == 0) {
+        ret = -EAGAIN;
+        goto out_unlock;
     }
 
-    /* Split the transfer at the end of the ring. */
+    /* Small writes must be completed atomically. */
+    if (count <= ATOMIC_WRITE_SIZE && space < count) {
+        ret = -EAGAIN;
+        goto out_unlock;
+    }
+
+    /* Large writes may be partial. */
+    n = min(count, space);
+
+    tmp = kmalloc(n, GFP_KERNEL);
+    if (!tmp) {
+        ret = -ENOMEM;
+        goto out_unlock;
+    }
+
+    if (copy_from_user(tmp, buf, n)) {
+        ret = -EFAULT;
+        goto out_free;
+    }
+
     first = min(n, dev->capacity - dev->head);
     second = n - first;
 
@@ -128,14 +158,20 @@ static ssize_t sbpipe_write(struct file *filp,
     if (second > 0)
         memcpy(dev->buffer, tmp + first, second);
 
-    /* Publish the successfully written data. */
     dev->head = (dev->head + n) % dev->capacity;
     dev->count += n;
 
+    ret = n;
+
+out_free:
     kfree(tmp);
 
-    return n;
+out_unlock:
+    mutex_unlock(&dev->lock);
+
+    return ret;
 }
+
 
 static const struct file_operations sbpipe_fops = {
     .owner   = THIS_MODULE,
@@ -144,6 +180,7 @@ static const struct file_operations sbpipe_fops = {
     .read    = sbpipe_read,
     .write   = sbpipe_write,
 };
+
 static int sbpipe_buffer_init(struct sbpipe_dev *dev)
 {
     dev->buffer = kmalloc(capacity, GFP_KERNEL);
@@ -155,11 +192,15 @@ static int sbpipe_buffer_init(struct sbpipe_dev *dev)
     dev->tail = 0;
     dev->count = 0;
 
+    mutex_init(&dev->lock);
+
     return 0;
 }
 
 static void sbpipe_buffer_destroy(struct sbpipe_dev *dev)
 {
+    mutex_destroy(&dev->lock);
+
     kfree(dev->buffer);
     dev->buffer = NULL;
 }
@@ -169,11 +210,9 @@ static int __init sbpipe_init(void)
     int ret, i;
     struct device *device;
 
-    /* Capacity must support atomic writes of up to 64 bytes. */
-    if (capacity < 64)
+    if (capacity < ATOMIC_WRITE_SIZE)
         return -EINVAL;
 
-    /* Allocate a dynamic major and two minor numbers. */
     ret = alloc_chrdev_region(&dev_number, 0,
                               DEVICE_COUNT, DEVICE_NAME);
     if (ret < 0)
@@ -186,8 +225,6 @@ static int __init sbpipe_init(void)
     }
 
     for (i = 0; i < DEVICE_COUNT; i++) {
-
-        /* Allocate an independent ring buffer. */
         ret = sbpipe_buffer_init(&devices[i]);
         if (ret < 0)
             goto err_devices;
@@ -233,8 +270,6 @@ err_region:
     return ret;
 }
 
-
-
 static void __exit sbpipe_exit(void)
 {
     int i;
@@ -242,8 +277,6 @@ static void __exit sbpipe_exit(void)
     for (i = DEVICE_COUNT - 1; i >= 0; i--) {
         device_destroy(sbpipe_class, dev_number + i);
         cdev_del(&devices[i].cdev);
-
-        /* Release ring buffer memory. */
         sbpipe_buffer_destroy(&devices[i]);
     }
 

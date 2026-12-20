@@ -1,0 +1,703 @@
+===== TC14: CONCURRENT READERS =====
+Iteration 1/100
+Reader 0: 268 records
+Reader 1: 242 records
+Reader 2: 277 records
+Reader 3: 237 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 2/100
+Reader 0: 236 records
+Reader 1: 252 records
+Reader 2: 260 records
+Reader 3: 276 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 3/100
+Reader 0: 281 records
+Reader 1: 248 records
+Reader 2: 237 records
+Reader 3: 258 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 4/100
+Reader 0: 270 records
+Reader 1: 237 records
+Reader 2: 265 records
+Reader 3: 252 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 5/100
+Reader 0: 254 records
+Reader 1: 271 records
+Reader 2: 245 records
+Reader 3: 254 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 6/100
+Reader 0: 271 records
+Reader 1: 225 records
+Reader 2: 253 records
+Reader 3: 275 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 7/100
+Reader 0: 262 records
+Reader 1: 252 records
+Reader 2: 280 records
+Reader 3: 230 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 8/100
+Reader 0: 250 records
+Reader 1: 282 records
+Reader 2: 244 records
+Reader 3: 248 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 9/100
+Reader 0: 206 records
+Reader 1: 258 records
+Reader 2: 265 records
+Reader 3: 295 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 10/100
+Reader 0: 262 records
+Reader 1: 251 records
+Reader 2: 263 records
+Reader 3: 248 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 11/100
+Reader 0: 265 records
+Reader 1: 239 records
+Reader 2: 248 records
+Reader 3: 272 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 12/100
+Reader 0: 316 records
+Reader 1: 149 records
+Reader 2: 219 records
+Reader 3: 340 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 13/100
+Reader 0: 228 records
+Reader 1: 293 records
+Reader 2: 251 records
+Reader 3: 252 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 14/100
+Reader 0: 239 records
+Reader 1: 257 records
+Reader 2: 274 records
+Reader 3: 254 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 15/100
+Reader 0: 303 records
+Reader 1: 227 records
+Reader 2: 194 records
+Reader 3: 300 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 16/100
+Reader 0: 215 records
+Reader 1: 233 records
+Reader 2: 341 records
+Reader 3: 235 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 17/100
+Reader 0: 253 records
+Reader 1: 269 records
+Reader 2: 245 records
+Reader 3: 257 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 18/100
+Reader 0: 305 records
+Reader 1: 185 records
+Reader 2: 205 records
+Reader 3: 329 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 19/100
+Reader 0: 267 records
+Reader 1: 231 records
+Reader 2: 263 records
+Reader 3: 263 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 20/100
+Reader 0: 273 records
+Reader 1: 250 records
+Reader 2: 247 records
+Reader 3: 254 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 21/100
+Reader 0: 255 records
+Reader 1: 231 records
+Reader 2: 259 records
+Reader 3: 279 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 22/100
+Reader 0: 281 records
+Reader 1: 232 records
+Reader 2: 251 records
+Reader 3: 260 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 23/100
+Reader 0: 240 records
+Reader 1: 267 records
+Reader 2: 239 records
+Reader 3: 278 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 24/100
+Reader 0: 249 records
+Reader 1: 274 records
+Reader 2: 259 records
+Reader 3: 242 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 25/100
+Reader 0: 228 records
+Reader 1: 242 records
+Reader 2: 295 records
+Reader 3: 259 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 26/100
+Reader 0: 192 records
+Reader 1: 323 records
+Reader 2: 174 records
+Reader 3: 335 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 27/100
+Reader 0: 363 records
+Reader 1: 228 records
+Reader 2: 201 records
+Reader 3: 232 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 28/100
+Reader 0: 268 records
+Reader 1: 256 records
+Reader 2: 248 records
+Reader 3: 252 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 29/100
+Reader 0: 236 records
+Reader 1: 254 records
+Reader 2: 238 records
+Reader 3: 296 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 30/100
+Reader 0: 250 records
+Reader 1: 225 records
+Reader 2: 247 records
+Reader 3: 302 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 31/100
+Reader 0: 223 records
+Reader 1: 242 records
+Reader 2: 280 records
+Reader 3: 279 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 32/100
+Reader 0: 229 records
+Reader 1: 328 records
+Reader 2: 243 records
+Reader 3: 224 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 33/100
+Reader 0: 245 records
+Reader 1: 219 records
+Reader 2: 302 records
+Reader 3: 258 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 34/100
+Reader 0: 284 records
+Reader 1: 279 records
+Reader 2: 265 records
+Reader 3: 196 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 35/100
+Reader 0: 266 records
+Reader 1: 249 records
+Reader 2: 237 records
+Reader 3: 272 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 36/100
+Reader 0: 240 records
+Reader 1: 289 records
+Reader 2: 245 records
+Reader 3: 250 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 37/100
+Reader 0: 253 records
+Reader 1: 237 records
+Reader 2: 265 records
+Reader 3: 269 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 38/100
+Reader 0: 257 records
+Reader 1: 251 records
+Reader 2: 231 records
+Reader 3: 285 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 39/100
+Reader 0: 220 records
+Reader 1: 233 records
+Reader 2: 275 records
+Reader 3: 296 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 40/100
+Reader 0: 230 records
+Reader 1: 290 records
+Reader 2: 246 records
+Reader 3: 258 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 41/100
+Reader 0: 274 records
+Reader 1: 256 records
+Reader 2: 247 records
+Reader 3: 247 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 42/100
+Reader 0: 281 records
+Reader 1: 236 records
+Reader 2: 233 records
+Reader 3: 274 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 43/100
+Reader 0: 236 records
+Reader 1: 244 records
+Reader 2: 260 records
+Reader 3: 284 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 44/100
+Reader 0: 247 records
+Reader 1: 292 records
+Reader 2: 244 records
+Reader 3: 241 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 45/100
+Reader 0: 246 records
+Reader 1: 280 records
+Reader 2: 280 records
+Reader 3: 218 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 46/100
+Reader 0: 248 records
+Reader 1: 229 records
+Reader 2: 301 records
+Reader 3: 246 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 47/100
+Reader 0: 225 records
+Reader 1: 260 records
+Reader 2: 271 records
+Reader 3: 268 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 48/100
+Reader 0: 196 records
+Reader 1: 318 records
+Reader 2: 232 records
+Reader 3: 278 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 49/100
+Reader 0: 181 records
+Reader 1: 308 records
+Reader 2: 198 records
+Reader 3: 337 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 50/100
+Reader 0: 253 records
+Reader 1: 237 records
+Reader 2: 345 records
+Reader 3: 189 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 51/100
+Reader 0: 254 records
+Reader 1: 247 records
+Reader 2: 275 records
+Reader 3: 248 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 52/100
+Reader 0: 271 records
+Reader 1: 253 records
+Reader 2: 233 records
+Reader 3: 267 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 53/100
+Reader 0: 216 records
+Reader 1: 280 records
+Reader 2: 277 records
+Reader 3: 251 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 54/100
+Reader 0: 218 records
+Reader 1: 289 records
+Reader 2: 306 records
+Reader 3: 211 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 55/100
+Reader 0: 251 records
+Reader 1: 313 records
+Reader 2: 256 records
+Reader 3: 204 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 56/100
+Reader 0: 189 records
+Reader 1: 352 records
+Reader 2: 187 records
+Reader 3: 296 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 57/100
+Reader 0: 196 records
+Reader 1: 338 records
+Reader 2: 190 records
+Reader 3: 300 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 58/100
+Reader 0: 298 records
+Reader 1: 240 records
+Reader 2: 228 records
+Reader 3: 258 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 59/100
+Reader 0: 254 records
+Reader 1: 257 records
+Reader 2: 274 records
+Reader 3: 239 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 60/100
+Reader 0: 294 records
+Reader 1: 233 records
+Reader 2: 249 records
+Reader 3: 248 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 61/100
+Reader 0: 213 records
+Reader 1: 340 records
+Reader 2: 170 records
+Reader 3: 301 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 62/100
+Reader 0: 275 records
+Reader 1: 264 records
+Reader 2: 244 records
+Reader 3: 241 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 63/100
+Reader 0: 273 records
+Reader 1: 254 records
+Reader 2: 250 records
+Reader 3: 247 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 64/100
+Reader 0: 259 records
+Reader 1: 249 records
+Reader 2: 264 records
+Reader 3: 252 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 65/100
+Reader 0: 227 records
+Reader 1: 222 records
+Reader 2: 279 records
+Reader 3: 296 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 66/100
+Reader 0: 273 records
+Reader 1: 283 records
+Reader 2: 217 records
+Reader 3: 251 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 67/100
+Reader 0: 248 records
+Reader 1: 221 records
+Reader 2: 265 records
+Reader 3: 290 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 68/100
+Reader 0: 245 records
+Reader 1: 255 records
+Reader 2: 283 records
+Reader 3: 241 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 69/100
+Reader 0: 277 records
+Reader 1: 259 records
+Reader 2: 249 records
+Reader 3: 239 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 70/100
+Reader 0: 230 records
+Reader 1: 258 records
+Reader 2: 247 records
+Reader 3: 289 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 71/100
+Reader 0: 250 records
+Reader 1: 238 records
+Reader 2: 286 records
+Reader 3: 250 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 72/100
+Reader 0: 264 records
+Reader 1: 253 records
+Reader 2: 259 records
+Reader 3: 248 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 73/100
+Reader 0: 258 records
+Reader 1: 217 records
+Reader 2: 268 records
+Reader 3: 281 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 74/100
+Reader 0: 181 records
+Reader 1: 352 records
+Reader 2: 149 records
+Reader 3: 342 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 75/100
+Reader 0: 251 records
+Reader 1: 261 records
+Reader 2: 259 records
+Reader 3: 253 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 76/100
+Reader 0: 331 records
+Reader 1: 326 records
+Reader 2: 223 records
+Reader 3: 144 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 77/100
+Reader 0: 236 records
+Reader 1: 239 records
+Reader 2: 237 records
+Reader 3: 312 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 78/100
+Reader 0: 267 records
+Reader 1: 240 records
+Reader 2: 270 records
+Reader 3: 247 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 79/100
+Reader 0: 274 records
+Reader 1: 230 records
+Reader 2: 280 records
+Reader 3: 240 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 80/100
+Reader 0: 243 records
+Reader 1: 289 records
+Reader 2: 239 records
+Reader 3: 253 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 81/100
+Reader 0: 246 records
+Reader 1: 249 records
+Reader 2: 281 records
+Reader 3: 248 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 82/100
+Reader 0: 230 records
+Reader 1: 310 records
+Reader 2: 241 records
+Reader 3: 243 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 83/100
+Reader 0: 240 records
+Reader 1: 241 records
+Reader 2: 265 records
+Reader 3: 278 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 84/100
+Reader 0: 260 records
+Reader 1: 266 records
+Reader 2: 257 records
+Reader 3: 241 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 85/100
+Reader 0: 301 records
+Reader 1: 205 records
+Reader 2: 265 records
+Reader 3: 253 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 86/100
+Reader 0: 281 records
+Reader 1: 233 records
+Reader 2: 281 records
+Reader 3: 229 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 87/100
+Reader 0: 243 records
+Reader 1: 277 records
+Reader 2: 276 records
+Reader 3: 228 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 88/100
+Reader 0: 239 records
+Reader 1: 235 records
+Reader 2: 249 records
+Reader 3: 301 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 89/100
+Reader 0: 254 records
+Reader 1: 240 records
+Reader 2: 281 records
+Reader 3: 249 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 90/100
+Reader 0: 263 records
+Reader 1: 249 records
+Reader 2: 261 records
+Reader 3: 251 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 91/100
+Reader 0: 210 records
+Reader 1: 252 records
+Reader 2: 266 records
+Reader 3: 296 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 92/100
+Reader 0: 258 records
+Reader 1: 263 records
+Reader 2: 241 records
+Reader 3: 262 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 93/100
+Reader 0: 233 records
+Reader 1: 286 records
+Reader 2: 263 records
+Reader 3: 242 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 94/100
+Reader 0: 257 records
+Reader 1: 252 records
+Reader 2: 268 records
+Reader 3: 247 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 95/100
+Reader 0: 243 records
+Reader 1: 280 records
+Reader 2: 235 records
+Reader 3: 266 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 96/100
+Reader 0: 245 records
+Reader 1: 252 records
+Reader 2: 276 records
+Reader 3: 251 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 97/100
+Reader 0: 229 records
+Reader 1: 255 records
+Reader 2: 251 records
+Reader 3: 289 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 98/100
+Reader 0: 235 records
+Reader 1: 280 records
+Reader 2: 229 records
+Reader 3: 280 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 99/100
+Reader 0: 261 records
+Reader 1: 230 records
+Reader 2: 250 records
+Reader 3: 283 records
+Total records: 1024/1024
+PASS: concurrent readers
+Iteration 100/100
+Reader 0: 220 records
+Reader 1: 294 records
+Reader 2: 202 records
+Reader 3: 308 records
+Total records: 1024/1024
+PASS: concurrent readers
+===== KERNEL LOG CHECK =====
+===== ALL TESTS PASS =====

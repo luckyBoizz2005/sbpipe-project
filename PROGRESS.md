@@ -46,11 +46,15 @@
 - [x] Lưu bằng chứng tại logs/phase4-dmesg.log.
 
 ## Phase 5 – Synchronization
-- [ ] Phân tích các race condition trên biến dùng chung (`head`, `tail`, `count`, `writers`, buffer).
-- [ ] Thêm `mutex` riêng cho từng thiết bị để bảo vệ toàn bộ trạng thái dùng chung.
-- [ ] Hiện thực atomic write cho yêu cầu ghi tối đa 64 byte (lưu toàn bộ một lần, không xen kẽ).
-- [ ] Kiểm tra lại không có cảnh báo khóa / lockdep trong `dmesg`.
-
+- [x] Phân tích race condition trên shared variables.
+- [x] Mutex riêng cho từng thiết bị.
+- [x] Bảo vệ read/write bằng mutex.
+- [x] Atomic write tối đa 64 byte.
+- [x] TC10–TC12: PASS.
+- [x] TC13: Concurrent writers 100/100 PASS.
+- [x] TC14: Concurrent readers 100/100 PASS.
+- [x] Không phát hiện Oops, BUG, WARNING trong kiểm thử.
+- [x] Lưu log kiểm thử Phase 5.
 ## Phase 6 – Blocking I/O
 - [ ] Thêm wait queue riêng cho reader và writer (`read_queue`, `write_queue`).
 - [ ] Hiện thực blocking `read()` (ngủ khi rỗng & còn writer) và EOF (trả `0` khi rỗng & không còn writer).
