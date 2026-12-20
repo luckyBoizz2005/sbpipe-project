@@ -80,11 +80,16 @@
 - [ ] Kiểm thử EFAULT kết hợp wrap-around.
 - [ ] Kiểm thử poll write wakeup và HUP wakeup.
 - [ ] Kiểm chứng concurrency bằng stress test Phase 8.
-## Phase 8 – Testing
-- [ ] Thiết kế bộ test case có mã số, mô tả chi tiết và bảng đối chiếu với từng yêu cầu đặc tả.
-- [ ] Viết các test chương trình bằng C (`pthreads`) và shell script trong `tests/`.
-- [ ] Tạo `scripts/run_all_tests.sh` chạy toàn bộ test, kiểm tra `dmesg` (Oops/BUG/WARNING), trả exit code `0` chỉ khi tất cả đạt.
-- [ ] Thực hiện stress test tối thiểu 4 writer và 4 reader trong ít nhất 60 giây với dữ liệu tự kiểm chứng và `timeout` chống deadlock.
+- [x] TC45: Stress test 4 writers + 4 readers.
+- [x] Thời gian thực tế: 60.140 giây.
+- [x] Written records = Read records = 414505.
+- [x] Missing, Duplicates, Corrupted, Unexpected = 0.
+- [x] Kernel log check: PASS.
+- [x] Lưu log stress test và dmesg nguyên bản.
+- [ ] Bổ sung các test case còn thiếu.
+- [ ] Tạo tests/Makefile.
+- [ ] Tạo scripts/run_all_tests.sh.
+- [ ] Chạy final regression test.
 
 ## Phase 9 – Fault Injection
 - [ ] Tạo phiên bản driver cố ý mắc lỗi đồng thời (chỉ thử nghiệm trên QEMU ARM64).

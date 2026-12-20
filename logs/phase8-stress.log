@@ -1,0 +1,25 @@
+===== STRESS TEST START =====
+Writers: 4
+Readers: 4
+Duration: 60 seconds
+Running: 10/60 seconds
+Running: 20/60 seconds
+Running: 30/60 seconds
+Running: 40/60 seconds
+Running: 50/60 seconds
+Running: 60/60 seconds
+Writer 0: 107412 records
+Writer 1: 89456 records
+Writer 2: 109222 records
+Writer 3: 108415 records
+
+===== STRESS TEST RESULTS =====
+Elapsed: 60.140 seconds
+Written records: 414505
+Read records: 414505
+Written bytes: 26528320
+Missing: 0
+Duplicates: 0
+Corrupted: 0
+Unexpected: 0
+===== TC45: STRESS TEST PASS =====
