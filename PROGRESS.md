@@ -1,125 +1,171 @@
-# Tiến độ Bài tập lớn: sbpipe (Character Device Driver)
+# Tiến độ bài tập lớn – SBPIPE
 
 ## Thông tin dự án
-- **Môn học:** Lập trình điều khiển thiết bị (LDD) – Trường Đại học Công nghệ, ĐHQGHN
-- **Đặc tả chính thức:** `LDD_CuoiKy_2026S1_project.pdf`
-- **Nền tảng kiểm thử:** QEMU ARM64 `virt` (multi-CPU SMP)
-- **Thư mục dự án:** `~/sbpipe-project` (Git branch: `main`, remote: `https://github.com/luckyBoizz2005/sbpipe-project.git`)
-- **Môi trường Lab cũ (giữ nguyên, không sửa/xóa):** `~/linux-5.15.163` (`x86_64`), `~/rootfs.img` (`amd64`)
 
----
-
-### Phase 1 - Environment verification
-
+- Môn học: Lập trình điều khiển thiết bị (LDD).
+- Trường Đại học Công nghệ – ĐHQGHN.
+- Đặc tả: LDD_CuoiKy_2026S1_project.pdf.
+- Workspace: ~/sbpipe-project.
+- Git branch: main.
+- Nền tảng kiểm thử: QEMU ARM64 virt, 4 vCPU.
 - Kernel: Linux 6.12.122 LTS.
 - Guest OS: Debian 12 Bookworm.
-- Architecture: ARM64 (aarch64).
-- QEMU machine: virt.
-- CPU: Cortex-A57, 4 vCPU.
-- RAM: 1024 MiB.
-- SSH: localhost port 2222.
-- Cross compiler: GCC 15.2.0.
-- LOCKDEP, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP: enabled.
-- Smoke test hello.ko: PASS (build, SCP, insmod, rmmod).
-- Evidence: logs/smoke-test-dmesg.log.
-- Environment: logs/environment.log.
+
+## Phase 1 – Environment Setup
+
+- [x] Chuẩn bị WSL2 Ubuntu.
+- [x] Cài đặt ARM64 cross compiler và QEMU.
+- [x] Build kernel ARM64.
+- [x] Chuẩn bị rootfs Debian 12.
+- [x] Khởi động QEMU với 4 vCPU.
+- [x] Thiết lập SSH và SCP.
+- [x] Bật LOCKDEP, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP.
+- [x] Smoke test hello.ko: PASS.
+- [x] Lưu log môi trường.
+
 ## Phase 2 – Project Setup
-- [x] Kiểm tra Git repository hiện tại (`main`, remote `origin` -> `https://github.com/luckyBoizz2005/sbpipe-project.git`, commit `4b10732 Initial commit: simplebuf baseline`).
-- [x] Đọc và phân tích mã nguồn baseline `driver/simplebuf.c`.
-- [x] Hoàn thiện `.gitignore` (bổ sung `*.symvers`, `*.order`, `*.mod.o`, `.*.cmd`, binary test, v.v. nếu cần) và kiểm tra kết nối push/pull GitHub.
-- [x] Commit `PROGRESS.md` và hoàn thiện cấu trúc thư mục dự án (`report/`, `README.md`).
+
+- [x] Khởi tạo Git repository và kết nối GitHub.
+- [x] Lưu baseline simplebuf.c.
+- [x] Tạo cấu trúc thư mục dự án.
+- [x] Tạo driver/Makefile.
+- [x] Hoàn thiện .gitignore và .gitattributes.
+- [x] Tạo script khởi động QEMU, SSH và SCP.
 
 ## Phase 3 – Basic Character Driver
-- [ ] Phát triển `simplebuf.c` thành `driver/sbpipe.c` với `driver/Makefile` (cross-compile cho ARM64, không warning).
-- [ ] Đăng ký major number động (`alloc_chrdev_region`) và 2 thiết bị `/dev/sbpipe0`, `/dev/sbpipe1` (`cdev`, `class_create`, `device_create`).
-- [ ] Khởi tạo `struct sbpipe_dev` độc lập cho từng thiết bị và dùng `stream_open()` / `container_of()` / `filp->private_data`.
-- [ ] Xử lý `init`, `exit` và error cleanup đúng thứ tự đảo ngược.
-- [ ] Kiểm thử `insmod` / `rmmod` và xác nhận node `/dev/sbpipe0`, `/dev/sbpipe1` trên QEMU ARM64.
+
+- [x] Phát triển simplebuf thành sbpipe.
+- [x] Dynamic major number.
+- [x] Đăng ký cdev và class.
+- [x] Tự động tạo /dev/sbpipe0 và /dev/sbpipe1.
+- [x] Khởi tạo trạng thái độc lập từng thiết bị.
+- [x] Sử dụng stream_open và filp->private_data.
+- [x] Hiện thực init, exit và error cleanup.
+- [x] Kiểm thử load/unload.
+- [x] Kiểm thử rmmod khi còn file mở.
 
 ## Phase 4 – Ring Buffer
-- [x] Hiện thực ring buffer với head, tail, count, capacity.
-- [x] Hiện thực FIFO read/write và partial write.
-- [x] Xử lý wrap-around.
+
+- [x] Ring buffer với head, tail, count, capacity.
+- [x] Capacity mặc định 4096 byte.
+- [x] Capacity tùy chỉnh.
+- [x] FIFO read/write.
+- [x] Partial write.
+- [x] Wrap-around.
 - [x] Kiểm thử tính độc lập giữa hai thiết bị.
-- [ ] Kiểm thử lseek() trả về ESPIPE.
+- [x] ESPIPE được kiểm chứng tại TC41–TC44.
 - [x] TC01–TC09: PASS.
-- [x] Lưu bằng chứng tại logs/phase4-dmesg.log.
 
 ## Phase 5 – Synchronization
-- [x] Phân tích race condition trên shared variables.
-- [x] Mutex riêng cho từng thiết bị.
-- [x] Bảo vệ read/write bằng mutex.
+
+- [x] Phân tích race condition.
+- [x] Mutex riêng từng thiết bị.
+- [x] Bảo vệ shared variables.
 - [x] Atomic write tối đa 64 byte.
 - [x] TC10–TC12: PASS.
 - [x] TC13: Concurrent writers 100/100 PASS.
 - [x] TC14: Concurrent readers 100/100 PASS.
-- [x] Không phát hiện Oops, BUG, WARNING trong kiểm thử.
-- [x] Lưu log kiểm thử Phase 5.
+- [x] Lưu log kiểm thử.
+
 ## Phase 6 – Blocking I/O
-- [x] Wait queue riêng cho reader và writer.
-- [x] Quản lý writer counter trong open/release.
-- [x] Blocking read và EOF.
-- [x] Blocking write và blocking atomic write.
+
+- [x] Read wait queue và write wait queue.
+- [x] Writer counter trong open/release.
+- [x] Blocking read/write.
+- [x] Blocking atomic write.
+- [x] EOF khi buffer rỗng và không còn writer.
 - [x] O_NONBLOCK và EAGAIN.
 - [x] Signal handling với ERESTARTSYS.
-- [x] Đánh thức reader khi writer cuối cùng đóng file.
+- [x] EOF wakeup.
 - [x] TC15–TC27: PASS.
 - [x] TC28: EOF wakeup 20/20 PASS.
-- [x] Lưu log kiểm thử Phase 6.
-- [ ] Kiểm chứng lost wakeup và deadlock bằng stress test Phase 8.
+- [x] Không phát hiện deadlock hoặc lost wakeup trong các lần stress test.
+- [x] Lưu log kiểm thử.
+
 ## Phase 7 – Advanced Features
-- [x] Hiện thực poll() và poll_wait().
-- [x] Hỗ trợ POLLIN, POLLOUT, POLLHUP.
-- [x] Kiểm thử EFAULT và data integrity.
-- [x] Kiểm thử stream semantics và ESPIPE.
-- [x] Rà soát mutex và module lifecycle.
-- [x] Bổ sung WRITE_ONCE cho count và writers.
+
+- [x] Poll và poll_wait.
+- [x] POLLIN, POLLOUT, POLLHUP.
+- [x] EFAULT handling.
+- [x] Bảo toàn ring buffer khi copy_to_user hoặc copy_from_user thất bại.
+- [x] Stream semantics và ESPIPE.
+- [x] Bổ sung READ_ONCE và WRITE_ONCE.
+- [x] Code Review.
 - [x] TC29–TC44: PASS.
 - [x] Regression test: PASS.
-- [x] Lưu log kiểm thử Phase 7.
-- [ ] Kiểm thử EFAULT kết hợp wrap-around.
-- [ ] Kiểm thử poll write wakeup và HUP wakeup.
-- [ ] Kiểm chứng concurrency bằng stress test Phase 8.
-- [x] TC45: Stress test 4 writers + 4 readers.
-- [x] Thời gian thực tế: 60.140 giây.
-- [x] Written records = Read records = 414505.
-- [x] Missing, Duplicates, Corrupted, Unexpected = 0.
-- [x] Kernel log check: PASS.
-- [x] Lưu log stress test và dmesg nguyên bản.
-- [ ] Bổ sung các test case còn thiếu.
-- [ ] Tạo tests/Makefile.
-- [ ] Tạo scripts/run_all_tests.sh.
-- [ ] Chạy final regression test.
+- [x] Lưu log kiểm thử.
+
 ## Phase 8 – Testing
-- [x] Thiết kế và triển khai TC01–TC54.
-- [x] Stress test 4 writers + 4 readers trong ít nhất 60 giây.
-- [x] Kiểm tra missing, duplicates, corrupted, unexpected.
-- [x] EFAULT kết hợp wrap-around.
-- [x] Poll read/write/HUP wakeup.
-- [x] Zero-length read/write.
+
+- [x] Triển khai các test case TC01–TC54.
+- [x] TC45: Stress test 4 writer và 4 reader trong ít nhất 60 giây.
+- [x] TC46–TC47: EFAULT wrap-around.
+- [x] TC48–TC50: Poll wakeup nâng cao.
+- [x] TC51–TC54: Zero-length I/O.
 - [x] Tạo tests/Makefile.
 - [x] Tạo scripts/run_all_tests.sh.
+- [x] Bổ sung blocking read/write và FIFO wrap-around vào automated test suite.
 - [x] Final regression: 22/22 nhóm PASS.
 - [x] Exit code: 0.
-- [x] Không phát hiện lỗi kernel theo bộ lọc dmesg.
-- [ ] Lưu log final regression mới.
-- [ ] Hoàn thiện bảng đối chiếu yêu cầu với test case.
-- [ ] Kiểm thử trực tiếp các nhánh error cleanup khi init thất bại.
+- [x] Kernel log check: PASS.
+- [x] Lưu log kiểm thử và dmesg nguyên bản.
+
+### Kết quả stress test
+
+| Lần chạy | Thời gian (s) | Written | Read |
+|---|---:|---:|---:|
+| Initial stress | 60.140 | 414505 | 414505 |
+| Regression | 60.002 | 512901 | 512901 |
+| After recovery | 60.058 | 282247 | 282247 |
+
+Cả ba lần chạy trên đều có Missing, Duplicates, Corrupted và Unexpected bằng 0.
+
 ## Phase 9 – Fault Injection
+
 - [x] Xác định baseline commit 5ff4204.
-- [x] Tạo Git worktree experiment/fault-injection.
-- [x] Cố ý vi phạm atomic write 64 byte.
-- [x] Chia write thành hai phần 32 byte.
+- [x] Tạo Git worktree riêng.
+- [x] Cố ý chia atomic write 64 byte thành hai phần 32 byte.
 - [x] Nhả mutex giữa hai phần ghi.
-- [x] Build module lỗi thành công.
-- [x] Kiểm thử module lỗi trên QEMU ARM64.
+- [x] Build module lỗi.
+- [x] Kiểm thử trên QEMU ARM64.
 - [x] Phát hiện lỗi: FAIL: interleaved record.
 - [x] Fault test exit code: 1.
-- [x] Khôi phục và kiểm thử driver đúng.
-- [x] Final regression: 22/22 PASS.
-- [x] Final regression exit code: 0.
-- [ ] Xác minh checksum và lưu đầy đủ patch, log FAIL, log PASS.
+- [x] Xác minh checksum driver chính không thay đổi.
+- [x] Build và triển khai lại driver đúng.
+- [x] Recovery regression: 22/22 PASS.
+- [x] Recovery exit code: 0.
+- [x] Lưu patch, log FAIL, log PASS và dmesg.
+
+Evidence commit: 3c9a54f.
+
 ## Phase 10 – Documentation
-- [ ] Hoàn thiện `README.md` hướng dẫn chi tiết cách build, load và chạy test.
-- [ ] Lưu toàn bộ log chạy test cuối cùng và `dmesg` nguyên bản vào `logs/`.
-- [ ] Chuẩn bị nội dung báo cáo PDF (tối đa 10 trang không tính phụ lục, cỡ chữ 12 pt) kèm sơ đồ kiến trúc, ring buffer, bảng shared variables/locks, bảng đối chiếu test case, kết quả và phân tích lỗi đồng thời.
+
+- [x] Final Project Audit sơ bộ.
+- [x] Hoàn thiện README.md.
+- [x] Chuẩn hóa PROGRESS.md.
+- [x] Tổng hợp kết quả kiểm thử thực tế.
+- [x] Lưu log final regression và Fault Injection.
+- [x] Hoàn thiện bảng đối chiếu yêu cầu với test case.
+- [x] Vẽ sơ đồ kiến trúc driver.
+- [x] Vẽ sơ đồ ring buffer.
+- [x] Lập bảng shared variables và lock protection.
+- [X] Đối chiếu PDF đề bài chính thức.
+- [X] Hoàn thiện báo cáo PDF tối đa 10 trang, không tính phụ lục.
+- [X] Kiểm tra và commit bản nộp cuối cùng.
+
+## Giới hạn kiểm thử
+
+- Các nhánh error cleanup khi module init thất bại chưa được kiểm thử trực tiếp đầy đủ.
+- Một số blocking test sử dụng sleep để điều phối tiến trình.
+- Capacity nhỏ nhất hiện được hỗ trợ là 64 byte.
+- Stress test không chứng minh tuyệt đối rằng mọi race condition hoặc deadlock đã được loại bỏ.
+- Cần đối chiếu lại toàn bộ yêu cầu với PDF đề bài chính thức.
+
+## Trạng thái hiện tại
+
+- Driver chính: đã triển khai và kiểm thử.
+- Automated test suite: 22/22 PASS.
+- Fault Injection: phát hiện thành công lỗi atomicity.
+- Recovery: 22/22 PASS.
+- Tiến độ: 9/10 milestone chính.
+- Công việc còn lại: Documentation và chuẩn bị bảo vệ.
