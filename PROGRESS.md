@@ -37,10 +37,13 @@
 - [ ] Kiểm thử `insmod` / `rmmod` và xác nhận node `/dev/sbpipe0`, `/dev/sbpipe1` trên QEMU ARM64.
 
 ## Phase 4 – Ring Buffer
-- [ ] Hiện thực ring buffer với `head`, `tail`, `count`, `capacity` (module param `capacity`, mặc định `4096`).
-- [ ] Hiện thực `read()` theo FIFO (byte cũ nhất trước, xóa khỏi buffer) và `write()` cơ bản (kể cả partial write khi buffer gần đầy).
-- [ ] Xử lý wrap-around đúng ở cuối mảng vòng.
-- [ ] Kiểm tra tính độc lập hoàn toàn giữa `/dev/sbpipe0` và `/dev/sbpipe1`, và `lseek()` trả `-ESPIPE`.
+- [x] Hiện thực ring buffer với head, tail, count, capacity.
+- [x] Hiện thực FIFO read/write và partial write.
+- [x] Xử lý wrap-around.
+- [x] Kiểm thử tính độc lập giữa hai thiết bị.
+- [ ] Kiểm thử lseek() trả về ESPIPE.
+- [x] TC01–TC09: PASS.
+- [x] Lưu bằng chứng tại logs/phase4-dmesg.log.
 
 ## Phase 5 – Synchronization
 - [ ] Phân tích các race condition trên biến dùng chung (`head`, `tail`, `count`, `writers`, buffer).
