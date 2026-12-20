@@ -8,6 +8,8 @@
 #include <linux/uaccess.h>
 #include <linux/mutex.h>
 #include <linux/wait.h>
+#include <linux/poll.h>
+#include <linux/compiler.h>
 #define DEVICE_NAME "sbpipe"
 #define DEVICE_COUNT 2
 #define ATOMIC_WRITE_SIZE 64
@@ -57,7 +59,7 @@ static int sbpipe_open(struct inode *inode, struct file *filp)
         if (mutex_lock_interruptible(&dev->lock))
             return -ERESTARTSYS;
 
-        dev->writers++;
+        WRITE_ONCE(dev->writers, dev->writers + 1);
 
         mutex_unlock(&dev->lock);
     }
@@ -75,7 +77,7 @@ static int sbpipe_release(struct inode *inode, struct file *filp)
     if (filp->f_mode & FMODE_WRITE) {
         mutex_lock(&dev->lock);
 
-        dev->writers--;
+        WRITE_ONCE(dev->writers, dev->writers - 1);
 
         if (dev->writers == 0)
             last_writer = true;
@@ -165,7 +167,7 @@ static ssize_t sbpipe_read(struct file *filp,
 
     /* Consume data only after a successful copy. */
     dev->tail = (dev->tail + n) % dev->capacity;
-    dev->count -= n;
+    WRITE_ONCE(dev->count, dev->count - n);
 
     mutex_unlock(&dev->lock);
 
@@ -258,7 +260,7 @@ static ssize_t sbpipe_write(struct file *filp,
 
     /* Commit the write while holding the mutex. */
     dev->head = (dev->head + n) % dev->capacity;
-    dev->count += n;
+    WRITE_ONCE(dev->count, dev->count + n);
 
     ret = n;
 
@@ -275,6 +277,36 @@ out_unlock:
 }
 
 
+static __poll_t sbpipe_poll(struct file *filp,
+                           poll_table *wait)
+{
+    struct sbpipe_dev *dev = filp->private_data;
+    __poll_t mask = 0;
+
+    /* Register the wait queues with the polling mechanism. */
+    poll_wait(filp, &dev->read_queue, wait);
+    poll_wait(filp, &dev->write_queue, wait);
+
+    /* Protect the shared device state. */
+    mutex_lock(&dev->lock);
+
+    /* Data is available for reading. */
+    if (dev->count > 0)
+        mask |= EPOLLIN | EPOLLRDNORM;
+
+    /* Free space is available for writing. */
+    if (dev->count < dev->capacity)
+        mask |= EPOLLOUT | EPOLLWRNORM;
+
+    /* No writer remains on the device. */
+    if (dev->writers == 0)
+        mask |= EPOLLHUP;
+
+    mutex_unlock(&dev->lock);
+
+    return mask;
+}
+
 
 static const struct file_operations sbpipe_fops = {
     .owner   = THIS_MODULE,
@@ -282,6 +314,7 @@ static const struct file_operations sbpipe_fops = {
     .release = sbpipe_release,
     .read    = sbpipe_read,
     .write   = sbpipe_write,
+    .poll    = sbpipe_poll,
 };
 
 

@@ -68,11 +68,18 @@
 - [x] Lưu log kiểm thử Phase 6.
 - [ ] Kiểm chứng lost wakeup và deadlock bằng stress test Phase 8.
 ## Phase 7 – Advanced Features
-- [ ] Hiện thực `poll()` (`poll_wait()`, báo `EPOLLIN | EPOLLRDNORM`, `EPOLLOUT | EPOLLWRNORM`, `EPOLLHUP`).
-- [ ] Xử lý con trỏ user không hợp lệ (`-EFAULT`) bằng temporary kernel buffer sao cho ring buffer không bị thay đổi.
-- [ ] Rà soát stream semantics, module lifecycle (`rmmod` bị từ chối khi còn file mở, giải phóng sạch tài nguyên khi unload).
-- [ ] Rà soát toàn diện deadlock, lost wakeup và race condition.
-
+- [x] Hiện thực poll() và poll_wait().
+- [x] Hỗ trợ POLLIN, POLLOUT, POLLHUP.
+- [x] Kiểm thử EFAULT và data integrity.
+- [x] Kiểm thử stream semantics và ESPIPE.
+- [x] Rà soát mutex và module lifecycle.
+- [x] Bổ sung WRITE_ONCE cho count và writers.
+- [x] TC29–TC44: PASS.
+- [x] Regression test: PASS.
+- [x] Lưu log kiểm thử Phase 7.
+- [ ] Kiểm thử EFAULT kết hợp wrap-around.
+- [ ] Kiểm thử poll write wakeup và HUP wakeup.
+- [ ] Kiểm chứng concurrency bằng stress test Phase 8.
 ## Phase 8 – Testing
 - [ ] Thiết kế bộ test case có mã số, mô tả chi tiết và bảng đối chiếu với từng yêu cầu đặc tả.
 - [ ] Viết các test chương trình bằng C (`pthreads`) và shell script trong `tests/`.

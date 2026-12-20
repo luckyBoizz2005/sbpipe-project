@@ -1,0 +1,102 @@
+===== TEST: nonblock =====
+PASS: open reader
+PASS: TC19: EOF without writers
+PASS: open writer
+PASS: TC20: empty nonblocking read
+PASS: fill buffer
+PASS: TC21: full nonblocking write
+PASS: free 32 bytes
+PASS: TC22: insufficient atomic write space
+PASS: buffer length unchanged
+PASS: buffer content unchanged
+PASS: prepare partial write
+PASS: TC23: partial nonblocking write
+PASS: drain buffer
+PASS: close writer
+PASS: TC24: EOF after last writer closes
+===== ALL NONBLOCK TESTS PASS =====
+===== TEST: signal =====
+PASS: install signal handler
+PASS: open reader
+PASS: open writer
+PASS: TC25: blocking read interrupted
+PASS: fill buffer
+PASS: TC26: blocking write interrupted
+PASS: TC27: buffer length unchanged
+PASS: TC27: buffer content unchanged
+PASS: write after signal
+PASS: read after signal
+===== ALL SIGNAL TESTS PASS =====
+===== TEST: eof =====
+PASS: reader waiting with two writers
+PASS: reader still waiting with one writer
+PASS: reader awakened with EOF
+===== TC28: EOF WAKEUP PASS =====
+===== TEST: poll =====
+PASS: open devices
+PASS: TC29: empty buffer not readable
+PASS: TC29: empty buffer writable
+PASS: write 64 bytes
+PASS: TC30: data available
+PASS: TC30: free space available
+PASS: fill buffer
+PASS: TC31: full buffer not writable
+PASS: TC31: full buffer readable
+PASS: free 64 bytes
+PASS: TC32: writable after read
+PASS: drain buffer
+PASS: TC33: poll timeout
+PASS: create delayed writer
+PASS: delayed write
+PASS: TC34: poll read wakeup
+PASS: join writer
+PASS: verify received data
+PASS: close writer
+PASS: TC35: POLLHUP without writers
+PASS: EOF after POLLHUP
+===== ALL POLL TESTS PASS =====
+===== TEST: efault =====
+PASS: get page size
+PASS: allocate memory
+PASS: protect second page
+PASS: open device
+PASS: prepare original data
+PASS: TC36: invalid write pointer
+PASS: TC37: partial copy_from_user fault
+PASS: write fault preserved buffer length
+PASS: write fault preserved buffer content
+PASS: prepare read data
+PASS: TC38: invalid read pointer
+PASS: TC39: partial copy_to_user fault
+PASS: read fault preserved buffer length
+PASS: read fault preserved buffer content
+PASS: TC40: write after EFAULT
+PASS: TC40: read after EFAULT
+PASS: buffer is empty
+===== ALL EFAULT TESTS PASS =====
+===== TEST: stream =====
+
+Testing /dev/sbpipe0
+PASS: open device
+PASS: prepare stream data
+PASS: TC41: SEEK_SET returns ESPIPE
+PASS: TC42: SEEK_CUR returns ESPIPE
+PASS: TC43: SEEK_END returns ESPIPE
+PASS: TC44: first FIFO read
+PASS: TC44: second FIFO read
+PASS: TC44: consumed data cannot be read again
+PASS: close device
+
+Testing /dev/sbpipe1
+PASS: open device
+PASS: prepare stream data
+PASS: TC41: SEEK_SET returns ESPIPE
+PASS: TC42: SEEK_CUR returns ESPIPE
+PASS: TC43: SEEK_END returns ESPIPE
+PASS: TC44: first FIFO read
+PASS: TC44: second FIFO read
+PASS: TC44: consumed data cannot be read again
+PASS: close device
+
+===== ALL STREAM TESTS PASS =====
+===== ALL REGRESSION TESTS PASS =====

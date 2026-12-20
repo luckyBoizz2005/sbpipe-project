@@ -1,0 +1,24 @@
+
+Testing /dev/sbpipe0
+PASS: open device
+PASS: prepare stream data
+PASS: TC41: SEEK_SET returns ESPIPE
+PASS: TC42: SEEK_CUR returns ESPIPE
+PASS: TC43: SEEK_END returns ESPIPE
+PASS: TC44: first FIFO read
+PASS: TC44: second FIFO read
+PASS: TC44: consumed data cannot be read again
+PASS: close device
+
+Testing /dev/sbpipe1
+PASS: open device
+PASS: prepare stream data
+PASS: TC41: SEEK_SET returns ESPIPE
+PASS: TC42: SEEK_CUR returns ESPIPE
+PASS: TC43: SEEK_END returns ESPIPE
+PASS: TC44: first FIFO read
+PASS: TC44: second FIFO read
+PASS: TC44: consumed data cannot be read again
+PASS: close device
+
+===== ALL STREAM TESTS PASS =====

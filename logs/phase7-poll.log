@@ -1,0 +1,22 @@
+PASS: open devices
+PASS: TC29: empty buffer not readable
+PASS: TC29: empty buffer writable
+PASS: write 64 bytes
+PASS: TC30: data available
+PASS: TC30: free space available
+PASS: fill buffer
+PASS: TC31: full buffer not writable
+PASS: TC31: full buffer readable
+PASS: free 64 bytes
+PASS: TC32: writable after read
+PASS: drain buffer
+PASS: TC33: poll timeout
+PASS: create delayed writer
+PASS: TC34: poll read wakeup
+PASS: delayed write
+PASS: join writer
+PASS: verify received data
+PASS: close writer
+PASS: TC35: POLLHUP without writers
+PASS: EOF after POLLHUP
+===== ALL POLL TESTS PASS =====

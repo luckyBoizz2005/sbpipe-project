@@ -1,0 +1,18 @@
+PASS: get page size
+PASS: allocate memory
+PASS: protect second page
+PASS: open device
+PASS: prepare original data
+PASS: TC36: invalid write pointer
+PASS: TC37: partial copy_from_user fault
+PASS: write fault preserved buffer length
+PASS: write fault preserved buffer content
+PASS: prepare read data
+PASS: TC38: invalid read pointer
+PASS: TC39: partial copy_to_user fault
+PASS: read fault preserved buffer length
+PASS: read fault preserved buffer content
+PASS: TC40: write after EFAULT
+PASS: TC40: read after EFAULT
+PASS: buffer is empty
+===== ALL EFAULT TESTS PASS =====
